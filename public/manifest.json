@@ -4,8 +4,8 @@
   "description": "Ajji's intelligent personal companion with voice notes, web search, vision, and long-term memory",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e17",
-  "theme_color": "#0a0e17",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "orientation": "portrait-primary",
   "icons": [
     {

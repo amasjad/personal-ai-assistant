@@ -194,7 +194,7 @@ renderer.code = function ({ text, lang }) {
   return `
     <div class="code-block-wrapper">
       <div class="code-block-header">
-        <span class="font-mono text-slate-400 lowercase">${language}</span>
+        <span class="font-mono text-zinc-400 lowercase">${language}</span>
         <button class="code-copy-btn" onclick="copyCode(this, '${escapedText}')">
           <i data-lucide="copy" class="w-3.5 h-3.5 inline"></i>
           <span>Copy</span>
@@ -303,10 +303,10 @@ function updateSpeakerIcons() {
   document.querySelectorAll('.msg-speak-btn').forEach(btn => {
     const msgId = btn.getAttribute('data-msg-id');
     if (msgId === state.activeSpeakerMsgId) {
-      btn.classList.add('text-indigo-400');
+      btn.classList.add('text-red-400');
       btn.innerHTML = '<i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>';
     } else {
-      btn.classList.remove('text-indigo-400');
+      btn.classList.remove('text-red-400');
       btn.innerHTML = '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i>';
     }
   });
@@ -414,7 +414,7 @@ function renderSessionsList(filterText = '') {
 
   if (filtered.length === 0) {
     elements.sessionsList.innerHTML = `
-      <div class="p-3 text-center text-xs text-slate-500">
+      <div class="p-3 text-center text-xs text-zinc-500">
         No conversations found
       </div>
     `;
@@ -426,21 +426,21 @@ function renderSessionsList(filterText = '') {
     const item = document.createElement('div');
     item.className = `group flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer transition-all ${
       isSelected
-        ? 'bg-indigo-600/20 text-white font-medium border border-indigo-500/30'
-        : 'text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent'
+        ? 'bg-red-600/20 text-white font-medium border border-red-500/30'
+        : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-200 border border-transparent'
     }`;
     item.setAttribute('data-id', session.id);
 
     item.innerHTML = `
       <div class="flex items-center gap-2.5 truncate flex-1 min-w-0" onclick="selectSession('${session.id}')">
-        <i data-lucide="message-square" class="w-3.5 h-3.5 flex-shrink-0 ${isSelected ? 'text-indigo-400' : 'text-slate-500'}"></i>
+        <i data-lucide="message-square" class="w-3.5 h-3.5 flex-shrink-0 ${isSelected ? 'text-red-400' : 'text-zinc-500'}"></i>
         <span class="truncate session-title-text">${escapeHtml(session.title)}</span>
       </div>
       <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
-        <button title="Rename" class="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10" onclick="renameSessionPrompt(event, '${session.id}', '${escapeHtml(session.title)}')">
+        <button title="Rename" class="p-1 text-zinc-400 hover:text-white rounded hover:bg-white/10" onclick="renameSessionPrompt(event, '${session.id}', '${escapeHtml(session.title)}')">
           <i data-lucide="edit-2" class="w-3 h-3"></i>
         </button>
-        <button title="Delete" class="p-1 text-slate-400 hover:text-red-400 rounded hover:bg-white/10" onclick="deleteSessionConfirm(event, '${session.id}')">
+        <button title="Delete" class="p-1 text-zinc-400 hover:text-red-400 rounded hover:bg-white/10" onclick="deleteSessionConfirm(event, '${session.id}')">
           <i data-lucide="trash" class="w-3 h-3"></i>
         </button>
       </div>
@@ -564,7 +564,7 @@ function renderDeepSeekMarkdown(rawText, isStreaming = false) {
 
     if (thought) {
       thinkingHtml = `
-        <details class="deepseek-thinking-accordion mb-3.5 rounded-xl bg-slate-950/80 border border-sky-500/30 overflow-hidden shadow-sm" open>
+        <details class="deepseek-thinking-accordion mb-3.5 rounded-xl bg-zinc-950/80 border border-sky-500/30 overflow-hidden shadow-sm" open>
           <summary class="px-3.5 py-2 text-xs font-semibold text-sky-400 bg-sky-950/40 flex items-center justify-between cursor-pointer select-none hover:bg-sky-950/60 transition-colors">
             <div class="flex items-center gap-2">
               <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-sky-400"></i>
@@ -572,7 +572,7 @@ function renderDeepSeekMarkdown(rawText, isStreaming = false) {
             </div>
             <span class="text-[10px] text-sky-300/70 font-mono">Deep Research Mode</span>
           </summary>
-          <div class="p-3.5 text-xs text-slate-300 leading-relaxed font-mono whitespace-pre-wrap border-t border-sky-500/20 bg-slate-950/60 max-h-80 overflow-y-auto">
+          <div class="p-3.5 text-xs text-zinc-300 leading-relaxed font-mono whitespace-pre-wrap border-t border-sky-500/20 bg-zinc-950/60 max-h-80 overflow-y-auto">
             ${escapeHtml(thought)}
           </div>
         </details>
@@ -582,12 +582,12 @@ function renderDeepSeekMarkdown(rawText, isStreaming = false) {
     // Currently streaming inside <think>
     const thought = text.replace('<think>', '').trim();
     thinkingHtml = `
-      <div class="deepseek-thinking-accordion mb-3.5 rounded-xl bg-slate-950/80 border border-sky-500/30 overflow-hidden p-3 text-xs font-mono text-sky-300/90 leading-relaxed shadow-sm">
+      <div class="deepseek-thinking-accordion mb-3.5 rounded-xl bg-zinc-950/80 border border-sky-500/30 overflow-hidden p-3 text-xs font-mono text-sky-300/90 leading-relaxed shadow-sm">
         <div class="flex items-center gap-2 mb-2 font-semibold text-sky-400">
           <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
           <span>DeepSeek Thinking in progress...</span>
         </div>
-        <div class="whitespace-pre-wrap max-h-60 overflow-y-auto text-slate-300">${escapeHtml(thought)}</div>
+        <div class="whitespace-pre-wrap max-h-60 overflow-y-auto text-zinc-300">${escapeHtml(thought)}</div>
       </div>
     `;
     text = '';
@@ -614,7 +614,7 @@ function appendMessageToDOM(msg, isStreaming = false) {
         `;
       } else {
         attachmentHtml = `
-          <div class="mb-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-950/60 border border-indigo-500/30 text-xs text-indigo-300">
+          <div class="mb-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/30 text-xs text-red-300">
             <i data-lucide="file" class="w-4 h-4"></i>
             <span>${escapeHtml(msg.attachment_name || 'Attached file')}</span>
           </div>
@@ -625,7 +625,7 @@ function appendMessageToDOM(msg, isStreaming = false) {
     msgWrapper.innerHTML = `
       <div class="max-w-[88%] sm:max-w-[75%] space-y-1">
         ${attachmentHtml}
-        <div class="bg-indigo-600 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl rounded-tr-sm text-sm shadow-md whitespace-pre-wrap leading-relaxed break-words">
+        <div class="bg-red-600 text-white px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl rounded-tr-sm text-sm shadow-md whitespace-pre-wrap leading-relaxed break-words">
           ${escapeHtml(msg.content)}
         </div>
       </div>
@@ -638,7 +638,7 @@ function appendMessageToDOM(msg, isStreaming = false) {
         const gd = typeof msg.grounding_data === 'string' ? JSON.parse(msg.grounding_data) : msg.grounding_data;
         if (gd.groundingChunks && gd.groundingChunks.length > 0) {
           const linksHtml = gd.groundingChunks.slice(0, 5).map(c => `
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 hover:text-white hover:border-cyan-400 text-[11px] transition-colors truncate max-w-[200px]">
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-950/40 border border-red-500/30 text-red-300 hover:text-white hover:border-red-400 text-[11px] transition-colors truncate max-w-[200px]">
               <i data-lucide="globe" class="w-3 h-3 flex-shrink-0"></i>
               <span class="truncate">${escapeHtml(c.title)}</span>
               <i data-lucide="arrow-up-right" class="w-2.5 h-2.5 flex-shrink-0"></i>
@@ -646,8 +646,8 @@ function appendMessageToDOM(msg, isStreaming = false) {
           `).join('');
 
           groundingHtml = `
-            <div class="mb-2.5 p-2 sm:p-2.5 rounded-xl bg-slate-900/60 border border-white/5 space-y-1.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-cyan-400">
+            <div class="mb-2.5 p-2 sm:p-2.5 rounded-xl bg-zinc-900/60 border border-white/5 space-y-1.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold text-red-400">
                 <i data-lucide="search" class="w-3 h-3"></i>
                 <span>Google Search Sources:</span>
               </div>
@@ -663,24 +663,24 @@ function appendMessageToDOM(msg, isStreaming = false) {
     const htmlContent = renderDeepSeekMarkdown(msg.content || '', isStreaming);
 
     msgWrapper.innerHTML = `
-      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-md shadow-cyan-500/10">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-red-600 to-red-700 flex items-center justify-center shrink-0 shadow-md shadow-red-500/10">
         <i data-lucide="bot" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white"></i>
       </div>
       <div class="flex-1 min-w-0 max-w-[calc(100%-2.25rem)] sm:max-w-[85%] space-y-1.5 sm:space-y-2">
         <div id="grounding-box-${msg.id}">
           ${groundingHtml}
         </div>
-        <div class="markdown-body bg-slate-900/70 border border-white/5 p-3 sm:p-4 rounded-2xl rounded-tl-sm text-sm break-words overflow-hidden ${isStreaming ? 'typing-cursor' : ''}" id="content-${msg.id}">
+        <div class="markdown-body bg-zinc-900/70 border border-white/5 p-3 sm:p-4 rounded-2xl rounded-tl-sm text-sm break-words overflow-hidden ${isStreaming ? 'typing-cursor' : ''}" id="content-${msg.id}">
           ${htmlContent}
         </div>
         <div class="flex items-center gap-2 pt-0.5 sm:pt-1">
-          <button class="msg-speak-btn p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors text-xs" data-msg-id="${msg.id}" title="Read aloud" onclick="speakText(document.getElementById('content-${msg.id}').innerText, '${msg.id}')">
+          <button class="msg-speak-btn p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors text-xs" data-msg-id="${msg.id}" title="Read aloud" onclick="speakText(document.getElementById('content-${msg.id}').innerText, '${msg.id}')">
             <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
           </button>
-          <button class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors text-xs" title="Copy full response" onclick="copyFullMessage('${msg.id}')">
+          <button class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors text-xs" title="Copy full response" onclick="copyFullMessage('${msg.id}')">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           </button>
-          <button class="msg-humanize-btn p-1.5 rounded-lg text-slate-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors text-xs flex items-center gap-1" title="Humanize this answer with StealthWriter" onclick="humanizeFromChat('${msg.id}')">
+          <button class="msg-humanize-btn p-1.5 rounded-lg text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors text-xs flex items-center gap-1" title="Humanize this answer with StealthWriter" onclick="humanizeFromChat('${msg.id}')">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
             <span class="text-[11px] font-medium hidden sm:inline text-emerald-400/90">Humanize</span>
           </button>
@@ -814,7 +814,7 @@ async function handleSendMessage() {
               groundingDataReceived = data;
               if (data.groundingChunks && data.groundingChunks.length > 0) {
                 const chips = data.groundingChunks.map(c => `
-                  <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 hover:text-white hover:border-cyan-400 text-[11px] transition-colors truncate max-w-[200px]">
+                  <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-950/40 border border-red-500/30 text-red-300 hover:text-white hover:border-red-400 text-[11px] transition-colors truncate max-w-[200px]">
                     <i data-lucide="globe" class="w-3 h-3 flex-shrink-0"></i>
                     <span class="truncate">${escapeHtml(c.title)}</span>
                     <i data-lucide="arrow-up-right" class="w-2.5 h-2.5 flex-shrink-0"></i>
@@ -822,8 +822,8 @@ async function handleSendMessage() {
                 `).join('');
 
                 assistantGroundingEl.innerHTML = `
-                  <div class="mb-3 p-2.5 rounded-xl bg-slate-900/60 border border-white/5 space-y-1.5">
-                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-cyan-400">
+                  <div class="mb-3 p-2.5 rounded-xl bg-zinc-900/60 border border-white/5 space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-red-400">
                       <i data-lucide="search" class="w-3 h-3"></i>
                       <span>Google Search Sources:</span>
                     </div>
@@ -956,20 +956,20 @@ function toggleWebSearch() {
 function updateSearchUI() {
   if (state.webSearchEnabled) {
     elements.headerSearchChip.classList.add('border-sky-500/50', 'bg-sky-950/60', 'text-sky-300', 'shadow-sm', 'shadow-sky-500/20');
-    elements.headerSearchChip.classList.remove('border-white/10', 'bg-slate-900', 'text-slate-400');
+    elements.headerSearchChip.classList.remove('border-white/10', 'bg-zinc-900', 'text-zinc-400');
     elements.searchChipState.textContent = 'ON (DeepSeek)';
     elements.searchChipState.classList.add('text-sky-400');
 
     elements.toggleSearchBtn.classList.add('text-sky-400', 'bg-sky-950/40', 'border-sky-500/30');
-    elements.toggleSearchBtn.classList.remove('text-slate-400', 'border-transparent');
+    elements.toggleSearchBtn.classList.remove('text-zinc-400', 'border-transparent');
   } else {
     elements.headerSearchChip.classList.remove('border-sky-500/50', 'bg-sky-950/60', 'text-sky-300', 'shadow-sm', 'shadow-sky-500/20');
-    elements.headerSearchChip.classList.add('border-white/10', 'bg-slate-900', 'text-slate-400');
+    elements.headerSearchChip.classList.add('border-white/10', 'bg-zinc-900', 'text-zinc-400');
     elements.searchChipState.textContent = 'OFF';
     elements.searchChipState.classList.remove('text-sky-400');
 
     elements.toggleSearchBtn.classList.remove('text-sky-400', 'bg-sky-950/40', 'border-sky-500/30');
-    elements.toggleSearchBtn.classList.add('text-slate-400', 'border-transparent');
+    elements.toggleSearchBtn.classList.add('text-zinc-400', 'border-transparent');
   }
 }
 
@@ -980,15 +980,15 @@ function toggleAutoSpeech() {
 
 function updateSpeechUI() {
   if (state.autoSpeechEnabled) {
-    elements.headerSpeechChip.classList.add('border-indigo-500/50', 'bg-indigo-950/40', 'text-indigo-300');
-    elements.headerSpeechChip.classList.remove('border-white/10', 'bg-slate-900', 'text-slate-400');
+    elements.headerSpeechChip.classList.add('border-red-500/50', 'bg-red-950/40', 'text-red-300');
+    elements.headerSpeechChip.classList.remove('border-white/10', 'bg-zinc-900', 'text-zinc-400');
     elements.speechChipState.textContent = 'ON';
-    elements.speechChipState.classList.add('text-indigo-400');
+    elements.speechChipState.classList.add('text-red-400');
   } else {
-    elements.headerSpeechChip.classList.remove('border-indigo-500/50', 'bg-indigo-950/40', 'text-indigo-300');
-    elements.headerSpeechChip.classList.add('border-white/10', 'bg-slate-900', 'text-slate-400');
+    elements.headerSpeechChip.classList.remove('border-red-500/50', 'bg-red-950/40', 'text-red-300');
+    elements.headerSpeechChip.classList.add('border-white/10', 'bg-zinc-900', 'text-zinc-400');
     elements.speechChipState.textContent = 'OFF';
-    elements.speechChipState.classList.remove('text-indigo-400');
+    elements.speechChipState.classList.remove('text-red-400');
   }
 }
 
@@ -1009,10 +1009,10 @@ function renderMemoriesList() {
 
   if (state.memories.length === 0) {
     elements.memoriesList.innerHTML = `
-      <div class="p-6 text-center text-xs text-slate-500">
+      <div class="p-6 text-center text-xs text-zinc-500">
         <i data-lucide="brain" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
         <p>No long-term memories saved yet.</p>
-        <p class="text-[11px] text-slate-600 mt-1">Add facts above or chat with the bot—it learns automatically!</p>
+        <p class="text-[11px] text-zinc-600 mt-1">Add facts above or chat with the bot—it learns automatically!</p>
       </div>
     `;
     lucide.createIcons();
@@ -1021,17 +1021,17 @@ function renderMemoriesList() {
 
   state.memories.forEach(mem => {
     const card = document.createElement('div');
-    card.className = 'flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-white/5 text-xs text-slate-200 group';
+    card.className = 'flex items-center justify-between p-3 rounded-xl bg-zinc-900/80 border border-white/5 text-xs text-zinc-200 group';
     card.innerHTML = `
       <div class="flex items-center gap-2.5 flex-1 pr-2">
         <span class="px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold ${
           mem.category === 'auto'
-            ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-            : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+            ? 'bg-red-500/20 text-red-300 border border-red-500/30'
+            : 'bg-red-500/20 text-red-300 border border-red-500/30'
         }">${escapeHtml(mem.category)}</span>
         <span class="leading-relaxed">${escapeHtml(mem.content)}</span>
       </div>
-      <button class="opacity-0 group-hover:opacity-100 p-1 rounded text-slate-500 hover:text-red-400 transition-opacity" onclick="deleteMemory(${mem.id})">
+      <button class="opacity-0 group-hover:opacity-100 p-1 rounded text-zinc-500 hover:text-red-400 transition-opacity" onclick="deleteMemory(${mem.id})">
         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
       </button>
     `;
@@ -1183,7 +1183,7 @@ function setupEventListeners() {
       state.antigravityMode = !state.antigravityMode;
       if (state.antigravityMode) {
         elements.toggleAntigravityBtn.classList.add('text-emerald-400', 'bg-emerald-950/40', 'border-emerald-500/30');
-        elements.toggleAntigravityBtn.classList.remove('text-slate-400', 'border-transparent');
+        elements.toggleAntigravityBtn.classList.remove('text-zinc-400', 'border-transparent');
         elements.antigravityStateBadge.textContent = 'ON';
         elements.antigravityStateBadge.className = 'text-[10px] uppercase font-bold text-emerald-400 ml-0.5';
         elements.chatInput.placeholder = '⚡ Antigravity Mode: Type a command (e.g. check git status, test build, edit files)...';
@@ -1195,9 +1195,9 @@ function setupEventListeners() {
         }
       } else {
         elements.toggleAntigravityBtn.classList.remove('text-emerald-400', 'bg-emerald-950/40', 'border-emerald-500/30');
-        elements.toggleAntigravityBtn.classList.add('text-slate-400', 'border-transparent');
+        elements.toggleAntigravityBtn.classList.add('text-zinc-400', 'border-transparent');
         elements.antigravityStateBadge.textContent = 'OFF';
-        elements.antigravityStateBadge.className = 'text-[10px] uppercase font-bold text-slate-500 ml-0.5';
+        elements.antigravityStateBadge.className = 'text-[10px] uppercase font-bold text-zinc-500 ml-0.5';
         elements.chatInput.placeholder = 'Ask anything, speak with voice, or paste an image...';
       }
     });
@@ -1215,9 +1215,9 @@ function setupEventListeners() {
         elements.headerBridgeChip.classList.add('border-emerald-500/30', 'bg-emerald-950/20');
       }
     } else {
-      elements.bridgeDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      elements.bridgeDot.className = 'w-2 h-2 rounded-full bg-zinc-500';
       elements.bridgeText.textContent = 'PC Offline';
-      elements.bridgeText.className = 'text-slate-400 font-mono text-[11px]';
+      elements.bridgeText.className = 'text-zinc-400 font-mono text-[11px]';
       if (elements.headerBridgeChip) {
         elements.headerBridgeChip.classList.remove('border-emerald-500/30', 'bg-emerald-950/20');
       }
@@ -1355,16 +1355,16 @@ function switchView(viewName) {
     if (elements.headerChatToggles) elements.headerChatToggles.classList.remove('hidden');
 
     // Header Tabs
-    elements.headerTabChat.classList.add('bg-indigo-600', 'text-white', 'shadow');
-    elements.headerTabChat.classList.remove('text-slate-400');
+    elements.headerTabChat.classList.add('bg-red-600', 'text-white', 'shadow');
+    elements.headerTabChat.classList.remove('text-zinc-400');
     elements.headerTabHumanizer.classList.remove('bg-emerald-600', 'text-white', 'shadow');
-    elements.headerTabHumanizer.classList.add('text-slate-400');
+    elements.headerTabHumanizer.classList.add('text-zinc-400');
 
     // Sidebar Tabs
-    elements.sidebarTabChat.classList.add('bg-indigo-600/20', 'text-white', 'border-indigo-500/30');
-    elements.sidebarTabChat.classList.remove('border-transparent', 'text-slate-400');
+    elements.sidebarTabChat.classList.add('bg-red-600/20', 'text-white', 'border-red-500/30');
+    elements.sidebarTabChat.classList.remove('border-transparent', 'text-zinc-400');
     elements.sidebarTabHumanizer.classList.remove('bg-emerald-600/20', 'text-white', 'border-emerald-500/30');
-    elements.sidebarTabHumanizer.classList.add('border-transparent', 'text-slate-400');
+    elements.sidebarTabHumanizer.classList.add('border-transparent', 'text-zinc-400');
 
   } else if (viewName === 'humanizer') {
     elements.viewChat.classList.add('hidden');
@@ -1373,15 +1373,15 @@ function switchView(viewName) {
 
     // Header Tabs
     elements.headerTabHumanizer.classList.add('bg-emerald-600', 'text-white', 'shadow');
-    elements.headerTabHumanizer.classList.remove('text-slate-400');
-    elements.headerTabChat.classList.remove('bg-indigo-600', 'text-white', 'shadow');
-    elements.headerTabChat.classList.add('text-slate-400');
+    elements.headerTabHumanizer.classList.remove('text-zinc-400');
+    elements.headerTabChat.classList.remove('bg-red-600', 'text-white', 'shadow');
+    elements.headerTabChat.classList.add('text-zinc-400');
 
     // Sidebar Tabs
     elements.sidebarTabHumanizer.classList.add('bg-emerald-600/20', 'text-white', 'border-emerald-500/30');
-    elements.sidebarTabHumanizer.classList.remove('border-transparent', 'text-slate-400');
-    elements.sidebarTabChat.classList.remove('bg-indigo-600/20', 'text-white', 'border-indigo-500/30');
-    elements.sidebarTabChat.classList.add('border-transparent', 'text-slate-400');
+    elements.sidebarTabHumanizer.classList.remove('border-transparent', 'text-zinc-400');
+    elements.sidebarTabChat.classList.remove('bg-red-600/20', 'text-white', 'border-red-500/30');
+    elements.sidebarTabChat.classList.add('border-transparent', 'text-zinc-400');
 
     // Ensure built-in Dual-Pane Humanizer is visible by default
     if (elements.stealthwriterLiveContainer && elements.stealthwriterBuiltinContainer) {
@@ -1419,7 +1419,7 @@ function renderDraftTabs() {
     btn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 ${
       isActive
         ? 'bg-emerald-600 text-white shadow'
-        : 'text-slate-400 hover:text-white bg-slate-900 border border-white/5 hover:border-white/10'
+        : 'text-zinc-400 hover:text-white bg-zinc-900 border border-white/5 hover:border-white/10'
     }`;
     btn.innerHTML = `<span class="opacity-70 text-[10px]">#${idx + 1}</span> <span>${escapeHtml(draft.name)}</span>`;
     btn.onclick = () => selectDraft(idx);
@@ -1463,7 +1463,7 @@ function renderSentenceScan() {
 
   if (!state.sentenceScanData || state.sentenceScanData.length === 0) {
     elements.sentenceScanContainer.innerHTML = `
-      <div class="text-center p-6 text-slate-500 text-xs">
+      <div class="text-center p-6 text-zinc-500 text-xs">
         No sentence analysis available. Run "Humanize Text" first.
       </div>
     `;
@@ -1495,20 +1495,20 @@ function renderSentenceScan() {
     card.innerHTML = `
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono text-slate-500">#${idx + 1}</span>
+          <span class="text-[10px] font-mono text-zinc-500">#${idx + 1}</span>
           <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border flex items-center gap-1 ${pillClass}">
             <i data-lucide="${statusIcon}" class="w-3 h-3"></i>
             <span>${statusLabel} (${s.humanScore}%)</span>
           </span>
-          <span class="text-[11px] text-slate-400 font-mono">${s.wordCount} words • ${s.functionWordRatio}% connectors</span>
+          <span class="text-[11px] text-zinc-400 font-mono">${s.wordCount} words • ${s.functionWordRatio}% connectors</span>
         </div>
-        <button onclick="rerollSentence(${idx})" class="reroll-btn-${idx} text-[11px] text-indigo-400 hover:text-white px-2.5 py-0.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-600/30 border border-indigo-500/20 flex items-center gap-1 transition-all">
+        <button onclick="rerollSentence(${idx})" class="reroll-btn-${idx} text-[11px] text-red-400 hover:text-white px-2.5 py-0.5 rounded-lg bg-red-500/10 hover:bg-red-600/30 border border-red-500/20 flex items-center gap-1 transition-all">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>Re-roll Sentence</span>
         </button>
       </div>
-      <p class="text-xs text-slate-200 leading-relaxed font-sans">${escapeHtml(s.sentence)}</p>
-      ${s.feedback ? `<p class="text-[10px] text-slate-400 italic">${escapeHtml(s.feedback)}</p>` : ''}
+      <p class="text-xs text-zinc-200 leading-relaxed font-sans">${escapeHtml(s.sentence)}</p>
+      ${s.feedback ? `<p class="text-[10px] text-zinc-400 italic">${escapeHtml(s.feedback)}</p>` : ''}
     `;
 
     elements.sentenceScanContainer.appendChild(card);
@@ -1523,8 +1523,8 @@ function toggleSentenceScanView() {
   if (state.isScanView) {
     elements.humanizerOutput.classList.add('hidden');
     elements.sentenceScanContainer.classList.remove('hidden');
-    elements.toggleSentenceScanBtn.classList.add('bg-indigo-600', 'text-white');
-    elements.toggleSentenceScanBtn.classList.remove('bg-indigo-500/10', 'text-indigo-300');
+    elements.toggleSentenceScanBtn.classList.add('bg-red-600', 'text-white');
+    elements.toggleSentenceScanBtn.classList.remove('bg-red-500/10', 'text-red-300');
     elements.scanBtnLabel.textContent = 'Text View';
 
     const activeText = state.humanizerDrafts[state.activeDraftIndex]?.text || elements.humanizerOutput.textContent;
@@ -1536,8 +1536,8 @@ function toggleSentenceScanView() {
   } else {
     elements.humanizerOutput.classList.remove('hidden');
     elements.sentenceScanContainer.classList.add('hidden');
-    elements.toggleSentenceScanBtn.classList.remove('bg-indigo-600', 'text-white');
-    elements.toggleSentenceScanBtn.classList.add('bg-indigo-500/10', 'text-indigo-300');
+    elements.toggleSentenceScanBtn.classList.remove('bg-red-600', 'text-white');
+    elements.toggleSentenceScanBtn.classList.add('bg-red-500/10', 'text-red-300');
     elements.scanBtnLabel.textContent = 'Sentence Scan';
   }
 
@@ -1615,10 +1615,10 @@ async function handleHumanize() {
   lucide.createIcons();
 
   elements.humanizerOutput.innerHTML = `
-    <div class="h-full flex flex-col items-center justify-center text-center p-8 text-slate-400 space-y-3">
+    <div class="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-400 space-y-3">
       <div class="w-10 h-10 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin"></div>
       <p class="text-xs font-semibold text-emerald-400">Deconstructing clauses with Ghost Pro Engine...</p>
-      <p class="text-[11px] text-slate-500">Injecting function-word connectors & asymmetrical burstiness...</p>
+      <p class="text-[11px] text-zinc-500">Injecting function-word connectors & asymmetrical burstiness...</p>
     </div>
   `;
 
@@ -1745,11 +1745,11 @@ function setupStealthWriterListeners() {
     [elements.swTabTool, elements.swTabDashboard, elements.swTabBuiltin].forEach(btn => {
       if (!btn) return;
       btn.classList.remove('active', 'bg-emerald-600', 'text-white', 'shadow');
-      btn.classList.add('text-slate-400', 'bg-slate-900');
+      btn.classList.add('text-zinc-400', 'bg-zinc-900');
     });
     if (activeBtn) {
       activeBtn.classList.add('active', 'bg-emerald-600', 'text-white', 'shadow');
-      activeBtn.classList.remove('text-slate-400', 'bg-slate-900');
+      activeBtn.classList.remove('text-zinc-400', 'bg-zinc-900');
     }
   }
 
@@ -1827,7 +1827,7 @@ function setupStealthWriterListeners() {
           elements.swCopyChatBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> <span class="text-emerald-400">Copied!</span>';
           lucide.createIcons();
           setTimeout(() => {
-            elements.swCopyChatBtn.innerHTML = '<i data-lucide="clipboard" class="w-3.5 h-3.5 text-indigo-400"></i> <span class="hidden sm:inline">Copy Last Chat</span>';
+            elements.swCopyChatBtn.innerHTML = '<i data-lucide="clipboard" class="w-3.5 h-3.5 text-red-400"></i> <span class="hidden sm:inline">Copy Last Chat</span>';
             lucide.createIcons();
           }, 2000);
         });
@@ -1849,10 +1849,10 @@ function setupStealthWriterListeners() {
     btn.addEventListener('click', () => {
       elements.modeBtns.forEach(b => {
         b.classList.remove('active', 'bg-emerald-600/20', 'text-emerald-300', 'border-emerald-500/40');
-        b.classList.add('text-slate-400', 'border-transparent');
+        b.classList.add('text-zinc-400', 'border-transparent');
       });
       btn.classList.add('active', 'bg-emerald-600/20', 'text-emerald-300', 'border-emerald-500/40');
-      btn.classList.remove('text-slate-400', 'border-transparent');
+      btn.classList.remove('text-zinc-400', 'border-transparent');
 
       state.humanizerMode = btn.getAttribute('data-mode') || 'ghost';
     });
@@ -1864,10 +1864,10 @@ function setupStealthWriterListeners() {
       btn.addEventListener('click', () => {
         elements.levelBtns.forEach(b => {
           b.classList.remove('active', 'bg-emerald-600', 'text-white', 'shadow');
-          b.classList.add('text-slate-400');
+          b.classList.add('text-zinc-400');
         });
         btn.classList.add('active', 'bg-emerald-600', 'text-white', 'shadow');
-        btn.classList.remove('text-slate-400');
+        btn.classList.remove('text-zinc-400');
         state.humanizerLevel = btn.getAttribute('data-level') || '5';
       });
     });
@@ -1912,12 +1912,12 @@ function setupStealthWriterListeners() {
   elements.clearInputBtn.addEventListener('click', () => {
     elements.humanizerInput.value = '';
     elements.humanizerOutput.innerHTML = `
-      <div class="h-full flex flex-col items-center justify-center text-center p-8 text-slate-500 space-y-2">
+      <div class="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-500 space-y-2">
         <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
-        <p class="text-xs font-medium text-slate-300">Your humanized, Turnitin-ready text will appear here.</p>
-        <p class="text-[11px] text-slate-500">Paste your text on the left and click "Humanize Text".</p>
+        <p class="text-xs font-medium text-zinc-300">Your humanized, Turnitin-ready text will appear here.</p>
+        <p class="text-[11px] text-zinc-500">Paste your text on the left and click "Humanize Text".</p>
       </div>
     `;
     updateHumanizerCounts();

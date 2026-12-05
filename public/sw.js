@@ -1,9 +1,9 @@
-const CACHE_NAME = 'ai-assistant-v4';
+const CACHE_NAME = 'ai-assistant-v5';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
-  '/style.css?v=2.3',
-  '/app.js?v=2.3',
+  '/style.css?v=2.4',
+  '/app.js?v=2.4',
   '/manifest.json',
   '/icons/icon.svg'
 ];
