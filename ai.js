@@ -1,6 +1,21 @@
 const { GoogleGenAI } = require('@google/genai');
 const { memoryOps, settingsOps } = require('./db');
 
+function isLocationUnsupportedError(err) {
+  const msg = err?.message || String(err || '');
+  return msg.includes('User location is not supported') || msg.includes('FAILED_PRECONDITION');
+}
+
+function formatGeminiError(err) {
+  if (isLocationUnsupportedError(err)) {
+    return new Error(
+      'Gemini API blocked this request because the server is running in an unsupported region ("User location is not supported for the API use"). ' +
+      'If hosted on Render, redeploy the service in a US region (Oregon or Ohio), enable billing in Google AI Studio, or run the app locally.'
+    );
+  }
+  return err;
+}
+
 function getApiKey(customKey = null) {
   if (customKey && customKey.trim().length > 0) {
     return customKey.trim();
@@ -170,6 +185,9 @@ async function streamChat({
           return; // Stream completed successfully
         } catch (modelErr) {
           lastError = modelErr;
+          if (isLocationUnsupportedError(modelErr)) {
+            throw modelErr;
+          }
           console.warn(`Model ${m} stream attempt error (${modelErr.message}). Trying next candidate...`);
         }
       }
@@ -182,7 +200,7 @@ async function streamChat({
       await executeStream(enableSearch);
     } catch (streamErr) {
       // If failed while search was enabled (often 429 quota on free search grounding), fallback to without search
-      if (enableSearch) {
+      if (enableSearch && !isLocationUnsupportedError(streamErr)) {
         console.warn('Google Search Grounding failed (likely free tier quota limit). Retrying without search tool...');
         fullText = ''; // reset accumulated text if any
         await executeStream(false);
@@ -210,7 +228,7 @@ async function streamChat({
       });
     }
   } catch (err) {
-    if (onError) onError(err);
+    if (onError) onError(formatGeminiError(err));
   }
 }
 
